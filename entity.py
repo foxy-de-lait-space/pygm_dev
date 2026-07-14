@@ -1,0 +1,93 @@
+import pygame as pg
+#import drawnable
+#import world
+import bounce
+
+class Trigger:
+   def __init__(self,callable,event_name,name) -> None:
+      self.callable = callable
+      self.event_name = event_name
+      self.name = name
+      
+
+   def run(self, entity, *args):
+    self.callable(entity, *args)
+
+
+
+class Entity:
+   def __init__(self,coordinate,world,drawable:list,bounces:list[bounce.Bounce],poid=1,bounceabilite=0,do_gravity=True,fix=False,tags:list=[]):
+      self.coordinate = pg.Vector2(coordinate)
+      self.vector = pg.Vector2()
+      self.world = world
+      self.drawables = drawable
+      self.is_alive = True
+      self.triggers = []
+      self.triggers:list[Trigger]
+      self.do_gravity = do_gravity
+      self.fix = fix
+      self.poid = poid
+      self.in_camera = False
+      self.bounces = bounces
+      self.bounceabilite = bounceabilite
+      self.tags = tags
+
+   def _draw(self,surface:pg.Surface):
+      for drawable in self.drawables:
+         drawable._draw(surface,self)
+
+   def _launch_triggers(self, event, *args):
+    for trigger in self.triggers:
+        if trigger.event_name == event:
+            trigger.run(self, *args)
+
+   def _colide(self, entities: list["Entity"]):
+    touched = []
+
+    for other in entities:
+        if other is self:
+            continue
+
+        for b1 in self.bounces:
+            for b2 in other.bounces:
+                if b1.collide([b2]):
+                    touched.append(other)
+                    break
+            else:
+                continue
+            break
+
+    return (len(touched) > 0, touched)
+      
+   def _update(self):
+      
+      self._launch_triggers("update")
+      
+      if not self.fix:
+         self.coordinate += self.vector
+
+      self.vector -= self.vector * self.world.FRICTION
+      if self.do_gravity:
+         self.vector += self.world.GRAVITY*self.poid
+      for collide in self.bounces:
+         collide.update(self.coordinate)
+      collides = self._colide(self.world.entities)
+      if collides[0]:
+         self.vector *= -self.bounceabilite
+         for entity in collides[1]:
+            self._launch_triggers("collide",entity)
+
+
+   def add_trigger(self,trigger:Trigger):
+      self.triggers.append(trigger)
+
+   def kill(self):
+      self.is_alive = False
+
+   def __str__(self) -> str:
+      return f"<entity.Entity coordinate:{tuple(self.coordinate)},vector:{tuple(self.vector)}"
+
+
+
+
+
