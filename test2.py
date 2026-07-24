@@ -30,7 +30,7 @@ world.add_entiy(
     entity.Entity((20,200),world,[drawnable.Circle((0,0),"purple",20),drawnable.Line((0,0),(1,1),"brown")],[],fix=True,tags=["player"])
 )
 world.add_entiy(
-    entity.Entity((700,300),world,[drawnable.Rectangle((-20,0),"red",40,20)],[bounce.Rect((-20,0),(40,20))],fix=True,tags=["target"])
+    entity.Entity((700,300),world,[drawnable.Rectangle((-20,0),"red",40,20)],[bounce.Rect((-20,0),(40,20))],fix=True,tags=["target"],kind="target")
 )
 world.add_entiy(entity.Entity((0,700),world,[drawnable.Rectangle((0,0),"grey",10000,30)],[bounce.Rect((0,0),(10000,300))],fix=True,tags=["wall"]))
 direction = 0
@@ -55,7 +55,7 @@ while running:
             )
             world.entities[-1].vector += pygame.Vector2(math.cos(math.radians(direction))*10,
                                                         math.sin(math.radians(direction))*10)
-            world.entities[-1].add_trigger(entity.Trigger(fleche_touche_cible,"collide","collide"))
+            world.entities[-1].add_trigger(entity.Trigger(fleche_touche_cible,"collide<&target,#wall>","collide"))
             world.camera.add_entity_to_track_list(world.entities[-1])
             world.camera.auto_toggle()
 

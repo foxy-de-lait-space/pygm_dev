@@ -4,19 +4,20 @@ import pygame as pg
 import bounce
 
 class Trigger:
-   def __init__(self,callable,event_name,name) -> None:
+   def __init__(self,callable,event_name:str,name:str) -> None:
       self.callable = callable
       self.event_name = event_name
       self.name = name
       
 
    def run(self, entity, *args):
-    self.callable(entity, *args)
+      self.callable(entity, *args)
+
 
 
 
 class Entity:
-   def __init__(self,coordinate,world,drawable:list,bounces:list[bounce.Bounce],poid=1,bounceabilite=0,do_gravity=True,fix=False,tags:list=[]):
+   def __init__(self,coordinate,world,drawable:list,bounces:list[bounce.Bounce],poid=1,bounceabilite=0,do_gravity=True,fix=False,tags:list=[],kind=None,id:str=""):
       self.coordinate = pg.Vector2(coordinate)
       self.vector = pg.Vector2()
       self.world = world
@@ -31,15 +32,27 @@ class Entity:
       self.bounces = bounces
       self.bounceabilite = bounceabilite
       self.tags = tags
+      self.kind = kind
+      self.id = id
 
    def _draw(self,surface:pg.Surface):
       for drawable in self.drawables:
          drawable._draw(surface,self)
 
-   def _launch_triggers(self, event, *args):
+   def _launch_triggers(self, event:str, *args, other_entity=None):
+    #print(event)
+    
     for trigger in self.triggers:
-        if trigger.event_name == event:
-            trigger.run(self, *args)
+        
+        if trigger.event_name.split("<")[0] == event:
+            if len(trigger.event_name.split("<")) == 2 and trigger.event_name.endswith(">") and other_entity != None:
+               print("yes",trigger.event_name)
+               if check_if_entity_in_selctor(other_entity,trigger.event_name.split("<")[1].removesuffix(">")):
+                  print("selctor valid",other_entity,trigger)
+                  trigger.run(self, *args)
+            else:
+               print("no",trigger.event_name)
+               trigger.run(self, *args)
 
    def _colide(self, entities: list["Entity"]):
     touched = []
@@ -75,7 +88,7 @@ class Entity:
       if collides[0]:
          self.vector *= -self.bounceabilite
          for entity in collides[1]:
-            self._launch_triggers("collide",entity)
+            self._launch_triggers("collide",entity,other_entity=entity)
 
 
    def add_trigger(self,trigger:Trigger):
@@ -85,9 +98,26 @@ class Entity:
       self.is_alive = False
 
    def __str__(self) -> str:
-      return f"<entity.Entity coordinate:{tuple(self.coordinate)},vector:{tuple(self.vector)}"
+      return f"<entity.Entity coordinate : {tuple(self.coordinate)}, vector : {tuple(self.vector)}"
 
 
 
 
+def check_if_entity_in_selctor(entity:Entity,selctor:str):
+   parts = (_.strip() for _ in selctor.split(","))
+   is_true = False
+   for part in parts:
+      print(part)
+      if part.startswith("@"):
+         if entity.id == part.removeprefix("@"):
+            is_true = True
+      elif part.startswith("#"):
+         if part.removeprefix("#") in entity.tags:
+            is_true = True
+
+      elif part.startswith("&"):
+         if entity.kind == part.removeprefix("&"):
+            is_true = True
+
+   return is_true
 
