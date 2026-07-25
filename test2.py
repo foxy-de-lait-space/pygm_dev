@@ -56,7 +56,7 @@ while running:
             world.entities[-1].vector += pygame.Vector2(math.cos(math.radians(direction))*10,
                                                         math.sin(math.radians(direction))*10)
             world.entities[-1].add_trigger(entity.Trigger(fleche_touche_cible,"collide<&target,#wall>","collide"))
-            world.camera.add_entity_to_track_list(world.entities[-1])
+            world.camera.add_entity_to_track_list(world.entities[-1],"natural")
             world.camera.auto_toggle()
 
     # fill the screen with a color to wipe away anything from last frame

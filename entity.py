@@ -34,6 +34,7 @@ class Entity:
       self.tags = tags
       self.kind = kind
       self.id = id
+      self.last_coordinate = pg.Vector2(coordinate)
 
    def _draw(self,surface:pg.Surface):
       for drawable in self.drawables:
@@ -46,12 +47,12 @@ class Entity:
         
         if trigger.event_name.split("<")[0] == event:
             if len(trigger.event_name.split("<")) == 2 and trigger.event_name.endswith(">") and other_entity != None:
-               print("yes",trigger.event_name)
+               #print("yes",trigger.event_name)
                if check_if_entity_in_selctor(other_entity,trigger.event_name.split("<")[1].removesuffix(">")):
-                  print("selctor valid",other_entity,trigger)
+                  #print("selctor valid",other_entity,trigger)
                   trigger.run(self, *args)
             else:
-               print("no",trigger.event_name)
+               #print("no",trigger.event_name)
                trigger.run(self, *args)
 
    def _colide(self, entities: list["Entity"]):
@@ -73,6 +74,7 @@ class Entity:
     return (len(touched) > 0, touched)
       
    def _update(self):
+      #print(self)
       
       self._launch_triggers("update")
       
@@ -85,12 +87,16 @@ class Entity:
       for collide in self.bounces:
          collide.update(self.coordinate)
       collides = self._colide(self.world.entities)
+      
       if collides[0]:
-         self.vector *= -self.bounceabilite
+        
+         
+         self.coordinate.xy = self.last_coordinate.copy()
+         self.coordinate += self.world.GRAVITY*self.poid
          for entity in collides[1]:
             self._launch_triggers("collide",entity,other_entity=entity)
 
-
+      self.last_coordinate = self.coordinate.copy()
    def add_trigger(self,trigger:Trigger):
       self.triggers.append(trigger)
 
@@ -107,7 +113,7 @@ def check_if_entity_in_selctor(entity:Entity,selctor:str):
    parts = (_.strip() for _ in selctor.split(","))
    is_true = False
    for part in parts:
-      print(part)
+      #print(part)
       if part.startswith("@"):
          if entity.id == part.removeprefix("@"):
             is_true = True

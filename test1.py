@@ -15,18 +15,19 @@ world.camera.zoom = 0.5
 world.add_entiy(entity.Entity((70,30),world,[
     #entity.Circle((3,3),"red",20),
     drawnable.Circle((0,0),"blue",15),
-    drawnable.Bar((0,-20),"red",lambda x:x.vector.y,10)
+    
     ],
-    [bounce.Rect((-15,-15),(30,30))]))
+    [bounce.Rect((-15,-15),(30,30))],
+    1))
 
 """world.add_entiy(entity.Entity((110,30),world,[
     #entity.Circle((3,3),"red",20),
     drawnable.Circle((0,0),"green",15),
     drawnable.Bar((0,-20),"red",lambda x:x.vector.y,10)
     ],
-    [bounce.Rect((-15,-15),(30,30))],poid=2))"""
+    [bounce.Rect((-15,-15),(30,30))],poid=2))
 
-"""world.add_entiy(entity.Entity((150,30),world,[
+world.add_entiy(entity.Entity((150,30),world,[
     #entity.Circle((3,3),"red",20),
     drawnable.Circle((0,0),"red",15),
     drawnable.Bar((0,-20),"red",lambda x:x.vector.y,10)
@@ -37,8 +38,9 @@ world.add_entiy(entity.Entity((0,1000),world,[drawnable.Rectangle((0,0),"grey",1
 #world.entities[0].add_trigger(entity.Trigger(print,"collide","update test log"))
 #world.entities[0].vector.x += 20
 #world.entities[0].vector.y -= 50
-world.camera.add_entity_to_track_list(world.entities[-2])
+world.camera.add_entity_to_track_list(world.entities[0],"perfect")
 world.camera.auto_toggle()
+
 while running:
     # poll for events
     # pygame.QUIT event means the user clicked X to close your window
