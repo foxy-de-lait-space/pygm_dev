@@ -90,6 +90,37 @@ class Entity:
     return (len(touched) > 0, touched)
    def update(self,dt):
       self._update(dt)
+   def bounce(self, e2):
+    m1 = self.poid
+    m2 = e2.poid
+
+    # normale de collision
+    n = e2.coordinate - self.coordinate
+
+    if n.length_squared() == 0:
+        return
+
+    n = n.normalize()
+
+    # vitesse relative
+    rv = self.vector - e2.vector
+
+    # vitesse selon la normale
+    vel_normal = rv.dot(n)
+
+    # ils s'éloignent déjà
+    if vel_normal > 0:
+        return
+
+    restitution = min(self.bounceabilite, e2.bounceabilite)
+
+    j = -(1 + restitution) * vel_normal
+    j /= (1 / m1) + (1 / m2)
+
+    impulse = j * n
+
+    self.vector += impulse / m1
+    e2.vector -= impulse / m2
    def _update(self, dt):
     self._launch_triggers("update")
 
@@ -99,7 +130,7 @@ class Entity:
 
     # Friction
     self.vector *= max(0, 1 - self.world.FRICTION * dt)
-
+    
     # --------------------
     # Déplacement X
     # --------------------
@@ -112,7 +143,8 @@ class Entity:
     collides = self._colide(self.world.entities)
 
     if collides[0] and self.do_collision:
-        self.coordinate.x -= self.vector.x * dt
+        if not self.fix:
+         self.coordinate.x -= self.vector.x * dt
 
         if self.bounceabilite:
             self.vector.x = -self.vector.x * self.bounceabilite
@@ -120,9 +152,11 @@ class Entity:
             self.vector.x = 0
 
         for bounce in self.bounces:
+            
             bounce.update(self.coordinate)
 
         for entity in collides[1]:
+            self.bounce(entity)
             self._launch_triggers(
                 "collide",
                 entity,
@@ -141,7 +175,8 @@ class Entity:
     collides = self._colide(self.world.entities)
 
     if collides[0] and self.do_collision:
-        self.coordinate.y -= self.vector.y * dt
+        if not self.fix:
+         self.coordinate.y -= self.vector.y * dt
 
         if self.bounceabilite:
             self.vector.y = -self.vector.y * self.bounceabilite
@@ -152,6 +187,7 @@ class Entity:
             bounce.update(self.coordinate)
 
         for entity in collides[1]:
+            self.bounce(entity)
             self._launch_triggers(
                 "collide",
                 entity,
@@ -160,6 +196,7 @@ class Entity:
 
     if not self.do_collision:
         for bounce in self.bounces:
+            
             bounce.update(self.coordinate)
     self._launch_triggers("update")
 
@@ -183,7 +220,7 @@ class Entity:
     collides = self._colide(self.world.entities)
 
     if collides[0] and self.do_collision:
-        print(collides)
+        #print(collides)
         # On revient en arrière uniquement sur X
         self.coordinate.x -= self.vector.x* dt
         if self.bounceabilite != 0:
@@ -209,7 +246,7 @@ class Entity:
     collides = self._colide(self.world.entities)
     
     if collides[0] and self.do_collision:
-        print(collides)
+        #print(collides)
         # On revient en arrière uniquement sur Y
         self.coordinate.y -= self.vector.y* dt
         if self.bounceabilite != 0:

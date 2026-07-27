@@ -22,6 +22,7 @@ world.add_entiy(
 world.add_entiy(entity.Entity((0,100),world,[drawnable.Rectangle((0,0),"grey",10000,30)],[bounce.Rect((0,0),(10000,30))],fix=True))
 world.camera.add_entity_to_track_list(world.entities[0],"natural")
 world.camera.auto_toggle()
+world.game_speed = 0.1
 while running:
     # poll for events
     # pygame.QUIT event means the user clicked X to close your window
