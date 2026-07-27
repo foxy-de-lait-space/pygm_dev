@@ -2,10 +2,11 @@ import pygame as pg
 from typing import Literal
 import entity
 import drawnable
+import bounce
 
 class Camera(entity.Entity):
    def __init__(self, coordinate, world,size:tuple[int,int]):
-      super().__init__(coordinate, world,[drawnable.Circle((100,100),"gold",4)],[],do_gravity=False,)
+      super().__init__(coordinate, world,[drawnable.Circle((100,100),"gold",4)],[bounce.Rect((0,0),size)],do_gravity=False,do_collision=False,block=False)
       self.size = pg.Vector2(size)
       self.track_list = []
       self.track_list:list[tuple[pg.Vector2,str,pg.Vector2,int]]
@@ -23,7 +24,7 @@ class Camera(entity.Entity):
    def move_to(self,coordinate):
       self.coordinate = pg.Vector2(coordinate)
       self.camera_mode = "fix"
-   def update(self):
+   def update(self,dt):
       if self.camera_mode == "auto":
          if self.track_list[-1][1] == "perfect":
             self.coordinate = (self.track_list[-1][0]-(self.track_list[-1][2]/self.zoom))
@@ -31,7 +32,7 @@ class Camera(entity.Entity):
 
          elif self.track_list[-1][1] == "natural":
             self.vector += (((self.track_list[-1][0] - self.track_list[-1][2] ) - self.coordinate)/ self.zoom)
-            self.vector /= 9
+            self.vector /= 2
             #self.vector.x = self.vector.x*-1
             
            
@@ -39,7 +40,7 @@ class Camera(entity.Entity):
 
       
       
-      super()._update()
+      super()._update(dt)
 
    def delete_tracked_entity(self):
       self.track_list.pop(-1)
@@ -62,11 +63,10 @@ class Camera(entity.Entity):
          
 
    def get_entity_in_view(self,entities:list[entity.Entity],margin=10) -> list[entity.Entity]:
-      self.view = pg.Rect((self.coordinate-pg.Vector2(margin,margin)),(self.size+pg.Vector2(margin,margin))/self.zoom)
-      out = []
-      for entity in entities:
-         if self.view.collidepoint( entity.coordinate):
-            out.append(entity)
-      return out
+      
+      self.bounces[0].coordinate.xy = pg.Vector2(pg.Vector2(-margin,-margin))
+      self.bounces[0].size.xy = pg.Vector2(self.size+pg.Vector2(margin,margin))/self.zoom # type: ignore
+      #print(self.bounces[0])
+      return self._colide(self.world.entities,True)[1]
 
 

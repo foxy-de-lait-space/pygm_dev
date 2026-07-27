@@ -1,5 +1,5 @@
 import pygame as pg
-
+import drawnable
 
 class Bounce:
     def __init__(self, coordinate):
@@ -23,6 +23,12 @@ class Bounce:
 
     def _update(self):
         pass 
+
+    def _debug_draw(self) -> None|drawnable.Drawable:
+        return None
+
+    def __str__(self) -> str:
+        return f"<bounce coordinate : {self.coordinate}>"
     
 
 class Rect(Bounce):
@@ -41,3 +47,7 @@ class Rect(Bounce):
 
         # fallback point collision
         return self.rect.collidepoint(other.real_coordinate)
+    def _debug_draw(self):
+        return drawnable.Rectangle((0,0),(0,139,139),self.rect.width,self.rect.height) 
+    def __str__(self) -> str:
+        return f"<bounce coordinate : {self.coordinate} size : {self.size}>"

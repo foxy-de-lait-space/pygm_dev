@@ -1,6 +1,6 @@
 import pygame as pg
-import entity
-import bounce
+#import entity
+#import bounce
 
 
 class Drawable:
@@ -20,7 +20,7 @@ class Drawable:
     def scale(self, entity, value):
         return value * self.get_camera(entity).zoom
 
-    def _draw(self, surface: pg.Surface, entity: entity.Entity):
+    def _draw(self, surface: pg.Surface, entity):
         raise NotImplementedError
 
 
