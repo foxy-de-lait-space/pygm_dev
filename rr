@@ -1,0 +1,1319 @@
+../
+├── 1
+├── Archives
+│   ├── benchmark.zip
+│   ├── fftt.zip
+│   └── out-test.zip
+├── Code
+│   ├── 1.py
+│   ├── 2.py
+│   ├── 3.py
+│   ├── analysa.py
+│   ├── client.py
+│   ├── lfvtbitrh.py
+│   ├── pyintput.py
+│   └── reader.py
+├── Musique
+├── accent
+│   ├── 1.py
+│   ├── _out.aiff
+│   ├── _out.mp3
+│   ├── _out.wav
+│   ├── main.py
+│   ├── sortie.wav
+│   └── voix.aiff
+├── actu
+│   ├── __pycache__
+│   │   └── config.cpython-313.pyc
+│   ├── config.py
+│   ├── db.db
+│   ├── to_sqlite.py
+│   └── tokenNewApi
+├── aiderV2
+│   ├── 1.py
+│   ├── __pycache__
+│   │   └── tools.cpython-313.pyc
+│   ├── aiderV2.code-workspace
+│   ├── data
+│   │   └── TOKEN
+│   ├── db.db
+│   ├── main.py
+│   ├── rpg_client.py
+│   ├── rpg_server.py
+│   ├── run_game.sh
+│   ├── test
+│   │   ├── \.keep.md
+│   │   ├── battleship.py
+│   │   ├── card_battle.py
+│   │   ├── fileA.txt
+│   │   ├── fileB.txt
+│   │   ├── fileC.txt
+│   │   ├── test
+│   │   │   ├── README.md
+│   │   │   ├── test1.txt
+│   │   │   └── test2.txt
+│   │   ├── test1.txt
+│   │   └── test2.txt
+│   ├── test1.py
+│   ├── test_file_1.txt
+│   ├── test_file_2.txt
+│   ├── tools.py
+│   ├── tools_directory
+│   │   └── engineer
+│   │       ├── 1.py
+│   │       ├── __pycache__
+│   │       │   └── main.cpython-313.pyc
+│   │       ├── db.db
+│   │       ├── main.py
+│   │       └── tools.json
+│   └── welcome.py
+├── akaoyo.py
+├── akoyo
+│   ├── 1.py
+│   ├── 2.py
+│   ├── exiplaction.png
+│   ├── main.py
+│   ├── txt.txdt
+│   └── txt.txt
+├── analysa_wikipedia.py
+├── anti-E
+│   ├── 1.py
+│   └── main.py
+├── app-net
+│   ├── localfilepath
+│   ├── main.py
+│   ├── out
+│   └── test1.py
+├── arduino
+│   ├── 1.py
+│   ├── 2.py
+│   └── sketch_nov2a
+│       └── sketch_nov2a.ino
+├── bak
+│   ├── 1.py
+│   ├── game.json
+│   ├── site.py
+│   └── words.json
+├── banque
+│   ├── 1.py
+│   ├── action.py
+│   ├── barcode.gif
+│   ├── main.py
+│   ├── qrcode.jpg
+│   ├── qrcode.png
+│   └── users
+│       └── adrien
+├── base_de_donnee
+│   ├── amis.db
+│   ├── test.db
+│   ├── test.py
+│   └── test1.db
+├── bataille
+│   ├── main.py
+│   ├── main_pygame.py
+│   └── test.py
+├── benchmark
+│   ├── __pycache__
+│   │   ├── file_writing.cpython-313.pyc
+│   │   └── print_benchmark.cpython-313.pyc
+│   ├── benchmark.py
+│   ├── file_writing.py
+│   ├── out.txt
+│   ├── print_benchmark.py
+│   └── test
+├── biome
+│   └── 1.py
+├── bot_discord
+│   ├── avatar.png
+│   ├── bot1.py
+│   ├── bot2.py
+│   ├── bot_commande1.py
+│   ├── bot_discord.sh
+│   ├── cloud
+│   │   ├── adrienadrie_18121---test.txt
+│   │   ├── adrienadrie_18121---texte.txt
+│   │   └── rule.txt
+│   ├── db.db
+│   ├── enregistrements
+│   ├── help
+│   ├── html
+│   ├── mot_inderdit
+│   ├── notch_avatar.png
+│   ├── parametre.txt
+│   ├── recorder.py
+│   ├── rule.json
+│   ├── server.json
+│   ├── spam.py
+│   ├── stream_bot.py
+│   ├── test.py
+│   ├── token.token
+│   ├── user.json
+│   └── users.json
+├── bourse
+│   ├── 1.py
+│   ├── __pycache__
+│   │   ├── data.cpython-311.pyc
+│   │   ├── data.cpython-313.pyc
+│   │   ├── strategy.cpython-311.pyc
+│   │   └── strategy.cpython-313.pyc
+│   ├── bot.py
+│   ├── dashboard.py
+│   ├── data.py
+│   ├── key.txt
+│   ├── requirements.txt
+│   ├── risk.py
+│   └── strategy.py
+├── ca_cest_ipic
+│   ├── 1.py
+│   ├── 2.py
+│   ├── __pycache__
+│   │   ├── auto_paris_algo.cpython-311.pyc
+│   │   ├── auto_paris_algo.cpython-313.pyc
+│   │   ├── auto_paris_ia.cpython-311.pyc
+│   │   ├── auto_paris_ia.cpython-313.pyc
+│   │   ├── info_chevaux.cpython-310.pyc
+│   │   ├── info_chevaux.cpython-311.pyc
+│   │   └── info_chevaux.cpython-313.pyc
+│   ├── auto_paris_algo.py
+│   ├── auto_paris_ia.py
+│   ├── chevaux.json
+│   ├── classement.py
+│   ├── compte_en_banque_bot
+│   ├── compte_en_banque_bot.json
+│   ├── course.json
+│   ├── create_paris.py
+│   ├── generate_chevale.py
+│   ├── groq_token
+│   ├── info_chevaux.py
+│   ├── main.py
+│   ├── nohup.out
+│   ├── simulation.mp4
+│   └── video.mp4
+├── camoera
+│   └── main.py
+├── card
+│   ├── 1.py
+│   ├── __pycache__
+│   │   └── cards.cpython-313.pyc
+│   ├── cards.py
+│   └── out.json
+├── cathodic_screen
+│   ├── chat.jpg
+│   ├── main.py
+│   ├── nohup.out
+│   └── serv.py
+├── centre d'affaire
+│   ├── DB-PATH
+│   ├── centre_daffaire
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-310.pyc
+│   │   │   ├── __init__.cpython-311.pyc
+│   │   │   ├── __init__.cpython-313.pyc
+│   │   │   ├── api.cpython-310.pyc
+│   │   │   ├── api.cpython-311.pyc
+│   │   │   ├── api.cpython-313.pyc
+│   │   │   ├── client.cpython-310.pyc
+│   │   │   ├── client.cpython-311.pyc
+│   │   │   ├── exception.cpython-310.pyc
+│   │   │   ├── exception.cpython-311.pyc
+│   │   │   ├── server.cpython-310.pyc
+│   │   │   ├── server.cpython-311.pyc
+│   │   │   └── server.cpython-313.pyc
+│   │   ├── __test
+│   │   │   └── test_log.py
+│   │   ├── api.py
+│   │   ├── client.py
+│   │   ├── exception.py
+│   │   └── server.py
+│   ├── cgi-bin
+│   │   ├── 1.py
+│   │   ├── items.json
+│   │   ├── user.json
+│   │   └── users.json
+│   ├── clicker.py
+│   ├── client.py
+│   ├── db.db
+│   ├── favicon.ico
+│   ├── id_dispo.json
+│   ├── index.html
+│   ├── serv.py
+│   ├── site
+│   │   ├── img
+│   │   │   └── rank
+│   │   │       └── $rank$.png
+│   │   └── serv.py
+│   ├── test.py
+│   ├── test2.py
+│   ├── tk_client.py
+│   └── user.html
+├── chat
+│   ├── client.py
+│   └── serv.py
+├── chat_bot
+│   ├── 1.py
+│   ├── __pycache__
+│   │   ├── markov_generator.cpython-311.pyc
+│   │   ├── markov_generator.cpython-313.pyc
+│   │   ├── ngrame.cpython-311.pyc
+│   │   └── ngrame.cpython-313.pyc
+│   ├── book.txt
+│   ├── learn.py
+│   ├── markov_generator.py
+│   ├── model.json
+│   ├── models
+│   └── ngrame.py
+├── chatbot
+│   ├── main.py
+│   └── scrap.py
+├── chatv2
+│   ├── __pycache__
+│   │   ├── crypto.cpython-311.pyc
+│   │   └── crypto.cpython-313.pyc
+│   ├── client.py
+│   ├── client_pygame.py
+│   ├── client_tk.py
+│   ├── crypto.py
+│   └── serv.py
+├── chromatophoto
+│   └── main.py
+├── clear
+│   ├── cache
+│   └── main.py
+├── cloud_gaming
+│   ├── client.py
+│   ├── game_server.py
+│   └── server.py
+├── coffre_fort
+│   ├── __pycache__
+│   │   └── crypting.cpython-311.pyc
+│   ├── crypting.py
+│   ├── main.py
+│   └── test.txt
+├── colib
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-310.pyc
+│   │   ├── color.cpython-310.pyc
+│   │   └── print.cpython-310.pyc
+│   ├── color.py
+│   ├── doc color.doc
+│   ├── printer.py
+│   └── test.py
+├── connection
+│   ├── amis.db
+│   ├── authentification.py
+│   ├── client.py
+│   ├── connector_bridge
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-310.pyc
+│   │   │   ├── __init__.cpython-313.pyc
+│   │   │   ├── bot1.cpython-310.pyc
+│   │   │   ├── serv.cpython-310.pyc
+│   │   │   └── serv.cpython-313.pyc
+│   │   ├── bot1.py
+│   │   ├── bot_discord
+│   │   │   ├── bot.py
+│   │   │   └── log.log
+│   │   ├── miserable.txt
+│   │   └── serv.py
+│   ├── data.sql
+│   ├── db.db
+│   ├── db_test.py
+│   ├── db_test1.py
+│   ├── distributeur.py
+│   ├── serv.py
+│   ├── test.py
+│   ├── test1.db
+│   ├── test2.py
+│   ├── test3.py
+│   ├── token.txt
+│   └── users.json
+├── contact
+│   ├── blabla.blabla
+│   ├── db.db
+│   ├── main.py
+│   └── rr.csv
+├── contact.zip
+├── correcteur
+│   ├── __pycache__
+│   │   └── autocorrecteur.cpython-313.pyc
+│   ├── auto_cam.py
+│   ├── autocorrecteur.py
+│   ├── book.txt
+│   ├── key_log.json
+│   ├── key_logger.py
+│   ├── keylog.txt
+│   ├── mots.txt
+│   ├── phonex.py
+│   ├── sons.json
+│   └── test.py
+├── cours
+│   ├── Seance 7
+│   │   ├── ex1.py
+│   │   ├── ex2.py
+│   │   ├── ex3.py
+│   │   └── ex4.py
+│   ├── Seance 8
+│   │   ├── ex1.py
+│   │   ├── ex2.py
+│   │   ├── ex4.py
+│   │   └── ex5.py
+│   ├── Unite 7
+│   ├── algorithmique
+│   │   └── 1.py
+│   └── turtle_terminal.py
+├── court_detector
+│   └── or.csv
+├── crypttack
+│   ├── 1.py
+│   ├── main.py
+│   └── out.json
+├── curse-find
+│   └── range-cours.py
+├── dashboard
+│   ├── 1.py
+│   ├── 2.py
+│   ├── 3.py
+│   ├── main.py
+│   └── templates
+│       └── index.html
+├── db.db
+├── democraty
+│   ├── __pycache__
+│   │   ├── auth.cpython-311.pyc
+│   │   ├── auth.cpython-313.pyc
+│   │   ├── config.cpython-311.pyc
+│   │   └── models.cpython-311.pyc
+│   ├── auth.py
+│   ├── main.py
+│   ├── templates
+│   │   ├── index.html
+│   │   ├── login.html
+│   │   ├── register.html
+│   │   └── votes.html
+│   ├── users.json
+│   └── votes.json
+├── digios_log.log
+├── digios_log_warning.log
+├── digios_v2
+│   ├── __pycache__
+│   │   └── print_lib.cpython-313.pyc
+│   ├── digios_lib
+│   │   └── __init__.py
+│   ├── files
+│   ├── lib.py
+│   ├── main.py
+│   └── print_lib.py
+├── disadeventure
+│   ├── 1.py
+│   ├── 2.py
+│   ├── DISCORD_TOKEN
+│   ├── adventure.json
+│   └── main.py
+├── droite.wav
+├── duckygo
+│   └── __pycache__
+│       └── auth.cpython-313.pyc
+├── epidemie
+│   ├── 1.py
+│   ├── Untitled.ipynb
+│   ├── a-0+0_pop_evo.png
+│   ├── a-1+0_pop_evo.png
+│   ├── a-10+0_pop_evo.png
+│   ├── a-11+0_pop_evo.png
+│   ├── a-12+0_pop_evo.png
+│   ├── a-13+0_pop_evo.png
+│   ├── a-14+0_pop_evo.png
+│   ├── a-2+0_pop_evo.png
+│   ├── a-3+0_pop_evo.png
+│   ├── a-4+0_pop_evo.png
+│   ├── a-5+0_pop_evo.png
+│   ├── a-6+0_pop_evo.png
+│   ├── a-7+0_pop_evo.png
+│   ├── a-8+0_pop_evo.png
+│   ├── a-9+0_pop_evo.png
+│   ├── main.py
+│   ├── out
+│   ├── params
+│   │   ├── 0
+│   │   ├── pop
+│   │   │   └── 0
+│   │   └── virus
+│   │       ├── a-0
+│   │       ├── a-1
+│   │       ├── a-10
+│   │       ├── a-11
+│   │       ├── a-12
+│   │       ├── a-13
+│   │       ├── a-14
+│   │       ├── a-2
+│   │       ├── a-3
+│   │       ├── a-4
+│   │       ├── a-5
+│   │       ├── a-6
+│   │       ├── a-7
+│   │       ├── a-8
+│   │       └── a-9
+│   └── table_of_eficacity.png
+├── escape
+│   ├── debut.txt
+│   ├── dossier super secret.kdbx
+│   ├── main.py
+│   ├── restaurant.txt
+│   └── the.key
+├── facturium
+│   ├── 1.pdf
+│   ├── 1.py
+│   ├── db.db
+│   ├── dernier_id_facture
+│   ├── factures
+│   │   ├── 2026-07-03-00002.html
+│   │   └── 2026-07-03-00002.pdf
+│   ├── gen_facture.py
+│   └── model_facture.html
+├── feedbook
+│   ├── db.db
+│   ├── main.py
+│   └── static
+├── fftt
+│   ├── equipes.json
+│   ├── generate_html.py
+│   ├── html.html
+│   └── joueurs.json
+├── fire_forrest
+│   └── main.py
+├── flash_ainfo
+│   ├── 1.md
+│   ├── 1.py
+│   ├── Makefile
+│   ├── ai_model
+│   ├── create_synthes.py
+│   ├── flux.list
+│   ├── flux2.list
+│   ├── news
+│   ├── news.json
+│   ├── news_packer.py
+│   ├── openai_api_url
+│   ├── synthesized_news.md
+│   └── token
+├── flask_akoyo
+├── flipbot
+│   └── game.py
+├── foule
+│   ├── 1.py
+│   ├── 2.py
+│   ├── main.py
+│   └── map.png
+├── game_systeme
+│   ├── __pycache__
+│   │   └── games.cpython-311.pyc
+│   ├── big_picture.py
+│   ├── errors.txt
+│   ├── game_systeme.code-workspace
+│   ├── games.py
+│   ├── get_games.py
+│   └── log.txt
+├── gen_img
+│   ├── 1.py
+│   └── image_vectorielle.png
+├── human_detector_ai
+│   ├── mouse_model.pth
+│   ├── move.py
+│   ├── train.py
+│   └── use.py
+├── iapa
+│   ├── app.db
+│   ├── article.html
+│   ├── balise.json
+│   ├── cgi-bin
+│   │   ├── __pycache__
+│   │   │   └── utils.cpython-311.pyc
+│   │   ├── article.py
+│   │   ├── auth.py
+│   │   ├── create-article.py
+│   │   ├── flux.py
+│   │   ├── login.py
+│   │   ├── logout.py
+│   │   ├── new_article.py
+│   │   ├── register.py
+│   │   ├── user.py
+│   │   ├── utils.py
+│   │   └── whoami.py
+│   ├── create-article.html
+│   ├── db.db
+│   ├── flux.html
+│   ├── formulaire_new_article.html
+│   ├── image
+│   │   └── image.png
+│   ├── index.html
+│   ├── loding.gif
+│   ├── log.log
+│   ├── log2.log
+│   ├── login.html
+│   ├── login.js
+│   ├── menubar.html
+│   ├── menubarstyle.css
+│   ├── nohup.out
+│   ├── profile.html
+│   ├── python
+│   ├── register.html
+│   ├── register.js
+│   ├── robots.txt
+│   ├── script_gestion.js
+│   ├── serv.py
+│   ├── style
+│   │   ├── article
+│   │   │   ├── dark
+│   │   │   │   └── sdandart.css
+│   │   │   └── light
+│   │   │       ├── sdandart.css
+│   │   │       └── stone.css
+│   │   └── main_style.css
+│   ├── style.css
+│   ├── submit-article.html
+│   └── template
+│       ├── article.html
+│       └── couverture.html
+├── iapa_flask
+│   ├── 1.py
+│   └── out.sql
+├── iapa_test_secu
+│   ├── cgi-bin
+│   │   └── add_token.py
+│   ├── iapa_test_secu.code-workspace
+│   ├── img.png
+│   ├── serv.py
+│   ├── test-inject.js
+│   └── tokens
+│       ├── -1
+│       └── 3
+├── intelidesk
+│   ├── 1.py
+│   ├── 2.py
+│   ├── __pycache__
+│   │   └── zengge.cpython-313.pyc
+│   ├── color_preset.json
+│   ├── main.py
+│   ├── static
+│   │   ├── index.html
+│   │   ├── script.js
+│   │   └── style.css
+│   ├── uuid.txt
+│   └── zengge.py
+├── jdr_ia
+│   ├── 1.py
+│   └── groq_token
+├── json_viewer
+│   ├── 1.py
+│   ├── json.json
+│   └── main.py
+├── lapins
+│   ├── arbre_genealogique.html
+│   ├── db.db
+│   ├── gen_graph_html.py
+│   ├── gen_tree.py
+│   ├── generate_html.py
+│   ├── graphique_lapins_interactif.html
+│   ├── html.html
+│   ├── main.py
+│   ├── test.html
+│   ├── test1.py
+│   ├── tree
+│   └── tree.png
+├── le jeu de la poutre
+│   └── game.py
+├── leboncoins
+│   ├── 1.py
+│   └── leboncoin_annonces.csv
+├── lerobot
+├── light_sim
+│   ├── __pycache__
+│   │   └── ray.cpython-313.pyc
+│   ├── main.py
+│   └── ray.py
+├── light_test
+│   ├── 1.py
+│   ├── 2creating.py
+│   └── 2view.py
+├── live_cam
+│   ├── cert.pem
+│   ├── key.pem
+│   ├── qr.png
+│   ├── server.py
+│   └── static
+│       └── index.html
+├── lunar_lander_ai
+│   ├── 1.py
+│   ├── __pycache__
+│   │   ├── ai.cpython-311.pyc
+│   │   ├── game.cpython-311.pyc
+│   │   ├── game.cpython-313.pyc
+│   │   ├── physics.cpython-311.pyc
+│   │   ├── physics.cpython-313.pyc
+│   │   ├── renderer.cpython-311.pyc
+│   │   ├── renderer.cpython-313.pyc
+│   │   ├── rocket.cpython-311.pyc
+│   │   ├── rocket.cpython-313.pyc
+│   │   ├── settings.cpython-311.pyc
+│   │   ├── settings.cpython-313.pyc
+│   │   ├── terrain.cpython-311.pyc
+│   │   └── terrain.cpython-313.pyc
+│   ├── ai.py
+│   ├── game.py
+│   ├── main.py
+│   ├── physics.py
+│   ├── renderer.py
+│   ├── rocket.py
+│   ├── settings.py
+│   └── terrain.py
+├── maze
+│   ├── 1.py
+│   ├── 2.py
+│   ├── cmd
+│   └── gen.py
+├── mc_statut
+│   ├── 1.py
+│   ├── basic_animation.mp4
+│   ├── interactive_plot.html
+│   ├── test.html
+│   ├── test.png
+│   └── test1.py
+├── meteo
+│   ├── 1.py
+│   └── token
+├── mmorpg
+│   ├── __pycache__
+│   │   ├── chunks.cpython-313.pyc
+│   │   ├── player.cpython-313.pyc
+│   │   ├── sort.cpython-313.pyc
+│   │   └── view_system.cpython-313.pyc
+│   ├── asset
+│   │   ├── ground.png
+│   │   ├── tilesets
+│   │   └── walls.png
+│   ├── chunks.py
+│   ├── client.py
+│   ├── maps
+│   │   └── plains.map
+│   ├── player.py
+│   ├── sort.py
+│   └── view_system.py
+├── monitor
+│   └── 1.py
+├── morpion
+│   ├── ia.py
+│   └── main.py
+├── morse
+│   ├── ed.py
+│   └── morse.json
+├── mouse_controlle
+│   └── 1.py
+├── my_class
+│   ├── main.py
+│   └── plugin
+│       └── test
+│           └── config.json
+├── nombre_premier
+│   ├── launch.py
+│   ├── main.py
+│   └── out.txt
+├── ocr
+├── ollama
+├── onyx
+│   ├── example_calculator.py
+│   ├── example_code.papiar
+│   ├── example_fat16.py
+│   ├── fat16
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-313.pyc
+│   │   │   ├── fat16.cpython-313.pyc
+│   │   │   └── structures.cpython-313.pyc
+│   │   └── fat16.py
+│   ├── papiar
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-311.pyc
+│   │   │   ├── __init__.cpython-313.pyc
+│   │   │   ├── calculator.cpython-313.pyc
+│   │   │   ├── papiar.cpython-311.pyc
+│   │   │   └── papiar.cpython-313.pyc
+│   │   └── papiar.py
+│   └── requirement.txt
+├── organizy
+│   ├── __pycache__
+│   │   └── cerveau.cpython-311.pyc
+│   ├── cerveau.py
+│   ├── files
+│   │   ├── 20160825_151930(0).jpg
+│   │   ├── desktop.ini
+│   │   └── install
+│   │       ├── Autres
+│   │       ├── Documents
+│   │       └── Samsung Portable SSD SW for Android.txt
+│   ├── generate_file.py
+│   ├── main.py
+│   └── of
+│       └── Invasion
+├── outil_cybersecurite
+│   ├── 1.py
+│   ├── arp.py
+│   ├── ascii_hashes.json
+│   ├── get_hash.py
+│   ├── key.json
+│   ├── key.key
+│   ├── ll
+│   │   ├── dkfjkl
+│   │   └── fiilgyf
+│   ├── ll.zip
+│   ├── log
+│   ├── map.html
+│   ├── out
+│   ├── port_scanner.py
+│   ├── secret
+│   │   ├── Capture d’écran 2025-09-09 à 15.06.13.png
+│   │   ├── Capture d’écran 2025-09-15 à 22.06.41.png
+│   │   ├── Capture d’écran 2025-09-18 à 15.13.51.png
+│   │   ├── Capture d’écran 2025-09-18 à 15.40.16.png
+│   │   ├── Copper.webp
+│   │   ├── Emerald.png
+│   │   ├── Épée_diam.html
+│   │   ├── Épée_gold.html
+│   │   ├── Épée_iron.html
+│   │   ├── Golden_Sword.png
+│   │   ├── Iron_Sword.png
+│   │   ├── Lapis_Lazuli.png
+│   │   ├── Netherite.png
+│   │   ├── diamant.jpg
+│   │   ├── épée_netherite.png
+│   │   ├── iron.png
+│   │   └── wood.jpg
+│   ├── secret.zip
+│   ├── secret_zip.py
+│   ├── text
+│   ├── what_is_my_hash.py
+│   └── what_is_my_password.py
+├── outil_pour_les_cours
+│   ├── compte_cour.sh
+│   ├── cont_cours.py
+│   ├── cours.json
+│   ├── liste_mot.txt
+│   ├── mot_invariable.py
+│   └── mot_invariable.txt
+├── packeded
+│   ├── __pycache__
+│   │   ├── install.cpython-313.pyc
+│   │   └── main.cpython-313.pyc
+│   ├── cached_resourcepacks
+│   ├── main.py
+│   ├── minecraft.code-workspace
+│   └── static
+│       ├── dispo_packs.line.html
+│       ├── index_base.html
+│       ├── styles.css
+│       └── view_modrinth_pack.html
+├── partage distant
+│   ├── adrien.txt
+│   ├── app.log
+│   ├── data_distance
+│   │   ├── adrien.txt
+│   │   ├── code
+│   │   │   └── serv.py
+│   │   ├── ejkejeejek.txt
+│   │   ├── fammile
+│   │   ├── jeu.py
+│   │   ├── page.txt
+│   │   ├── task.txt
+│   │   ├── teddy.txt
+│   │   ├── test.py
+│   │   └── test_notif.py
+│   ├── kkk.txt
+│   ├── reception
+│   │   ├── adrien.txt
+│   │   ├── code
+│   │   │   └── client.py
+│   │   ├── jeu.py
+│   │   ├── page.txt
+│   │   ├── serv.py
+│   │   ├── teddy.txt
+│   │   └── test.py
+│   ├── serv_log.log
+│   └── serv_log.txt
+├── petsignalement
+│   ├── __pycache__
+│   │   └── main.cpython-313.pyc
+│   ├── db.db
+│   ├── file.html
+│   ├── flask_site.py
+│   ├── image
+│   │   └── perdu.png
+│   ├── image icon
+│   │   └── chat.png
+│   └── main.py
+├── physique_systeme
+│   ├── __pycache__
+│   │   ├── create_object.cpython-313.pyc
+│   │   ├── link.cpython-313.pyc
+│   │   └── node.cpython-313.pyc
+│   ├── create_object.py
+│   ├── link.py
+│   ├── main.py
+│   ├── material
+│   │   ├── base.material
+│   │   ├── cloth.material
+│   │   ├── glass.material
+│   │   ├── hexagonnal.material
+│   │   ├── no_name.material
+│   │   ├── ruber.material
+│   │   ├── steel.material
+│   │   └── wood.material
+│   ├── material_editor.py
+│   └── node.py
+├── platformer
+│   ├── __pycache__
+│   │   └── player.cpython-313.pyc
+│   ├── main.py
+│   ├── map
+│   └── player.py
+├── plugin_system
+│   ├── client
+│   │   ├── cache
+│   │   │   └── test.zip
+│   │   ├── file_transfer.py
+│   │   └── plugins
+│   │       └── test
+│   │           ├── a
+│   │           └── example.py
+│   └── server
+│       ├── cache
+│       │   └── ziped_plugin
+│       │       └── test.zip
+│       ├── file_transfer.py
+│       └── plugins
+│           └── test
+│               ├── a
+│               └── example.py
+├── poker
+│   ├── cards.py
+│   ├── network.py
+│   └── server.py
+├── pyauth
+│   ├── README.md
+│   ├── db.db
+│   ├── main.py
+│   ├── requirements.txt
+│   ├── screenshot1.png
+│   ├── screenshot2.png
+│   ├── screenshot3.png
+│   ├── screenshot4.png
+│   ├── screenshot5.png
+│   ├── static
+│   │   ├── css
+│   │   │   └── styles.css
+│   │   └── files
+│   │       └── cheat_sheet.pdf
+│   └── templates
+│       ├── base.html
+│       ├── index.html
+│       ├── login.html
+│       ├── register.html
+│       └── secrets.html
+├── pyautogui
+│   └── 1.py
+├── pyautogui_mc
+│   ├── 1.py
+│   ├── 2.py
+│   ├── 3.py
+│   ├── 4.py
+│   └── cps_test.py
+├── pygame
+│   ├── ancient_debris_top.png
+│   ├── azalea_top.png
+│   ├── bois.png
+│   ├── brown_concrete_powder.png
+│   ├── camera.py
+│   ├── code
+│   │   ├── 1.py
+│   │   ├── 3.py
+│   │   ├── 4.py
+│   │   ├── inteligent.py
+│   │   ├── jeu copy.py
+│   │   ├── jeu.py
+│   │   ├── serv.py
+│   │   ├── snow_ball_fight_club.py
+│   │   ├── tapleau.py
+│   │   └── task
+│   ├── dirt.png
+│   ├── expo.png
+│   ├── feu.jpg
+│   ├── herbe.png
+│   ├── herbe_haute.png
+│   ├── leather.png
+│   ├── map
+│   │   ├── 1.txt
+│   │   ├── 2.txt
+│   │   └── texture
+│   │       └── 1.txt
+│   ├── pack.png
+│   ├── pierre.png
+│   ├── pygame_logo.png
+│   ├── pygame_powered.png
+│   ├── raw_iron.png
+│   ├── rien.gif
+│   ├── terre.png
+│   └── test.py
+├──   
+│   ├── README.md
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── bounce.cpython-313.pyc
+│   │   ├── camera.cpython-313.pyc
+│   │   ├── drawnable.cpython-313.pyc
+│   │   ├── entity.cpython-313.pyc
+│   │   └── world.cpython-313.pyc
+│   ├── bounce.py
+│   ├── camera.py
+│   ├── drawnable.py
+│   ├── entity.py
+│   ├── rr
+│   ├── test1.py
+│   ├── test2.py
+│   ├── test3.py
+│   ├── test4.py
+│   └── world.py
+├── pymuse
+│   └── 1.py
+├── radigo
+│   └── 1.py
+├── recetool
+│   └── 1.py
+├── reglisseOs
+│   ├── __pycache__
+│   │   └── affichage.cpython-313.pyc
+│   ├── affichage.py
+│   ├── file
+│   │   ├── aaa
+│   │   ├── admin__private
+│   │   │   └── test
+│   │   ├── app
+│   │   │   ├── browser.py
+│   │   │   ├── code.py
+│   │   │   └── test_jessica.txt
+│   │   ├── pppppp
+│   │   ├── private
+│   │   │   └── admin
+│   │   └── test
+│   │       └── a.txt
+│   ├── main.py
+│   ├── somefile
+│   └── test.py
+├── repare_image
+│   ├── ai.py
+│   ├── create_dataset.py
+│   ├── dataset
+│   └── model.pth
+├── scraper
+│   ├── 1.py
+│   └── main.py
+├── scratch_anim
+│   ├── 1.py
+│   └── assets
+│       └── characters
+│           └── pipo
+│               ├── hangry.png
+│               └── normal.png
+├── secma
+│   ├── 0B50Ed497C8dBba2432d.mp
+│   ├── 78.mp
+│   ├── B9.mp
+│   ├── C8.mp
+│   ├── __pycache__
+│   │   └── crypto.cpython-313.pyc
+│   ├── a3656b83.mp
+│   ├── crypto.py
+│   ├── keys
+│   │   ├── akoyo.private.pem
+│   │   └── akoyo.public.pem
+│   ├── main.py
+│   ├── private.pem
+│   ├── public.pem
+│   ├── test.mp
+│   └── test.msg
+├── secret_key
+│   ├── handling-time
+│   ├── log.log
+│   ├── main.py
+│   ├── nohup.out
+│   └── requirement
+├── secure room
+│   ├── 1.py
+│   ├── cgi-bin
+│   │   └── send_image.py
+│   └── serv.py
+├── serv.py
+├── shader_test
+│   └── shader.py
+├── shadown
+│   ├── main.py
+│   └── token
+├── simulation
+│   └── main.py
+├── site_finder
+│   ├── 1.py
+│   ├── extensions.txt
+│   ├── extensions_extend.txt
+│   ├── log.log
+│   └── worlds.txt
+├── souris_ecceleration
+│   └── main.py
+├── sponso
+│   └── create_data.py
+├── stardew_like
+│   ├── __pycache__
+│   │   ├── gui.cpython-313.pyc
+│   │   ├── inventaire.cpython-313.pyc
+│   │   ├── parcelle.cpython-313.pyc
+│   │   ├── player.cpython-313.pyc
+│   │   └── save.cpython-313.pyc
+│   ├── asset
+│   │   └── image
+│   │       ├── cursor
+│   │       │   ├── clear.png
+│   │       │   ├── harvest.png
+│   │       │   └── plow.png
+│   │       ├── item
+│   │       │   ├── _seed.png
+│   │       │   ├── carotte.png
+│   │       │   ├── carotte_seed.png
+│   │       │   ├── choux.png
+│   │       │   ├── choux_seed.png
+│   │       │   └── coin.png
+│   │       └── texture
+│   │           ├── carotte0.png
+│   │           ├── carotte1.png
+│   │           ├── carotte2.png
+│   │           ├── choux0.png
+│   │           ├── choux1.png
+│   │           ├── choux2.png
+│   │           ├── farm.png
+│   │           └── grass.png
+│   ├── gui.py
+│   ├── inventaire.py
+│   ├── main.py
+│   ├── parcelle.py
+│   ├── player.py
+│   ├── save
+│   │   ├── 1.db
+│   │   └── out.sql
+│   └── save.py
+├── steganographie
+│   ├── Sans titre.png
+│   ├── binary.py
+│   ├── db.db
+│   ├── full_colored.py
+│   ├── img.jpg
+│   ├── in
+│   ├── out
+│   ├── out.png
+│   └── test1.py
+├── stop_motion
+│   ├── 1.py
+│   ├── flux.jpg
+│   ├── out
+│   │   ├── Thu Jun 11 17:11:01 2026.jpg
+│   │   ├── Thu Jun 11 17:12:29 2026.jpg
+│   │   ├── Thu Jun 11 17:12:56 2026.jpg
+│   │   └── Thu Jun 11 17:19:59 2026.jpg
+│   ├── site_cam.py
+│   ├── templates
+│   │   └── index.html
+│   └── view_cam.py
+├── tamahotchi
+│   ├── asset
+│   │   ├── eating.mp3
+│   │   └── hungry.mp3
+│   └── main.py
+├── terrain_gen
+│   ├── main.py
+│   ├── test.1.py
+│   └── with_player.py
+├── test
+│   ├── Archives
+│   ├── Code
+│   ├── Musique
+│   └── test_rich.py
+├── test_flask
+│   ├── 1.py
+│   ├── links
+│   └── testorm.py
+├── test_ia
+│   ├── 1.py
+│   ├── 2.py
+│   ├── 3.py
+│   ├── 4.py
+│   ├── 5.py
+│   ├── MODEL
+│   ├── TOKEN
+│   ├── modele_pile_ou_face.h5
+│   └── out.json
+├── test_phisic
+│   ├── 1.py
+│   ├── 2.py
+│   └── 3.py
+├── test_pyautogui
+├── test_pygame
+│   ├── cam.py
+│   ├── effect.py
+│   ├── img.jpg
+│   ├── ray.py
+│   └── test.py
+├── test_request
+│   ├── 1.py
+│   └── list_url.txt
+├── test_rn
+│   ├── ValeursFoncieres-2025.txt
+│   ├── evaprix.py
+│   ├── evaprix.run.py
+│   ├── extValeursFoncieres-2025.txt
+│   ├── model.pt
+│   └── test_view_ipcam.py
+├── test_trad
+│   └── 1.py
+├── the_bridge
+│   ├── 1.py
+│   ├── __pycache__
+│   │   └── auth.cpython-313.pyc
+│   ├── acces_codes.json
+│   ├── auth.py
+│   ├── flask_site.py
+│   ├── handler.client.py
+│   ├── socket_server.py
+│   └── users.json
+├── tilled
+│   ├── level1.tmx
+│   ├── main.py
+│   ├── tileset.png
+│   └── tileset.tsx
+├── tradscore
+│   ├── database.db
+│   ├── main.py
+│   └── token.txt
+├── transfert_v2
+│   ├── application_client
+│   │   ├── client.py
+│   │   └── files
+│   │       ├── 1
+│   │       ├── adrien.txt
+│   │       ├── droite.wav
+│   │       └── sound.wav
+│   └── server
+│       ├── files
+│       │   ├── 1
+│       │   ├── adrien.txt
+│       │   └── sound.wav
+│       └── serv.py
+├── transfertv3
+│   ├── __pycache__
+│   │   └── river.cpython-311.pyc
+│   ├── client.py
+│   ├── client_files
+│   │   └── benchmark.zip
+│   ├── river.py
+│   ├── server.py
+│   └── server_files
+│       └── None
+├── tts_convertor2000
+│   ├── 1.py
+│   ├── README.md
+│   ├── cut_sounds
+│   ├── main.py
+│   ├── out.zip
+│   ├── requirements.txt
+│   ├── sounds
+│   ├── test_cut_sounds
+│   ├── test_output
+│   │   └── 00000.wav
+│   ├── test_sounds
+│   │   └── GLaDOS_prehub36.wav
+│   ├── tts_convertor
+│   │   └── README.md
+│   └── wavs
+├── turtule
+│   ├── 1.py
+│   ├── 2.py
+│   └── 3.py
+├── uncrypt_ai
+│   ├── 1.py
+│   ├── __pycache__
+│   │   └── crypt_uncrypt.cpython-311.pyc
+│   ├── ai.py
+│   ├── books
+│   ├── create_dataset.py
+│   ├── crypt_uncrypt.py
+│   └── table.table
+├── virus
+│   ├── 0x240.png
+│   ├── 0x257
+│   ├── incrust.sh
+│   └── install.py
+├── virus_v2
+├── watermark
+│   ├── help.md
+│   ├── img.png
+│   ├── main.py
+│   └── out.png
+├── webir
+│   ├── 1.py
+│   ├── __pycache__
+│   │   ├── dqueue.cpython-313.pyc
+│   │   └── search.cpython-313.pyc
+│   ├── count_word.py
+│   ├── db.db
+│   ├── delete_all.sql
+│   ├── domaines.txt
+│   ├── dqueue.py
+│   ├── file
+│   │   ├── 1
+│   │   ├── 10
+│   │   ├── 11
+│   │   ├── 12
+│   │   ├── 13
+│   │   ├── 14
+│   │   ├── 15
+│   │   ├── 16
+│   │   ├── 17
+│   │   ├── 18
+│   │   ├── 19
+│   │   ├── 2
+│   │   ├── 20
+│   │   ├── 21
+│   │   ├── 22
+│   │   ├── 23
+│   │   ├── 24
+│   │   ├── 3
+│   │   ├── 4
+│   │   ├── 5
+│   │   ├── 6
+│   │   ├── 7
+│   │   ├── 8
+│   │   ├── 9
+│   │   ├── head.meta
+│   │   └── tail.meta
+│   ├── file.txt
+│   ├── flask_site.py
+│   ├── livre.txt
+│   ├── log.txt
+│   ├── main.py
+│   ├── main.sh
+│   ├── out.sql
+│   ├── search.py
+│   ├── static
+│   │   └── search.html
+│   ├── stats.json
+│   ├── taux_moyenne_mot.py
+│   └── word-stat.json
+└── ywot
+
+309 directories, 1008 files

@@ -1,302 +1,335 @@
 import pygame as pg
-#import drawnable
-#import world
 import bounce
+import event
 
-class Trigger:
-   def __init__(self,callable,event_name:str,name:str) -> None:
-      self.callable = callable
-      self.event_name = event_name
-      self.name = name
-      
-
-   def run(self, entity, *args):
-      self.callable(entity, *args)
-
-
-
+#import accel
+from accel import accel
 
 class Entity:
-   def __init__(self,coordinate,world,drawable:list,bounces:list[bounce.Bounce],poid=1,bounceabilite:float=0,do_gravity=True,block=True,fix=False,do_collision=True,tags:list=[],kind=None,id:str=""):
-      self.coordinate = pg.Vector2(coordinate)
-      self.vector = pg.Vector2()
-      self.world = world
-      self.drawables = drawable
-      self.is_alive = True
-      self.triggers = []
-      self.triggers:list[Trigger]
-      self.do_gravity = do_gravity
-      self.fix = fix
-      self.poid = poid
-      self.in_camera = False
-      self.bounces = bounces
-      self.bounceabilite = bounceabilite
-      self.tags = tags
-      self.kind = kind
-      self.id = id
-      self.last_coordinate = pg.Vector2(coordinate)
-      self.do_collision = do_collision
-      self.block = block
 
-   def _draw(self,surface:pg.Surface,debug=False):
-      if debug:
-         for bounce in self.bounces :
-            bounce._debug_draw()._draw(surface,self) # type: ignore
+    def __init__(
+        self,
+        coordinate,
+        world,
+        drawable: list,
+        bounces: list[bounce.Bounce],
+        poid=1,
+        bounceabilite=0.0,
+        do_gravity=True,
+        block=True,
+        fix=False,
+        do_collision=True,
+        tags=None,
+        kind=None,
+        id=""
+    ):
 
-      for drawable in self.drawables:
-         drawable._draw(surface,self)
+        self.coordinate = pg.Vector2(coordinate)
+        self.last_coordinate = self.coordinate.copy()
 
-      
-         
+        self.vector = pg.Vector2()
 
-   def _launch_triggers(self, event:str, *args, other_entity=None):
-    #print(event)
-    
-    for trigger in self.triggers:
-        
-        if trigger.event_name.split("<")[0] == event:
-            if len(trigger.event_name.split("<")) == 2 and trigger.event_name.endswith(">") and other_entity != None:
-               #print("yes",trigger.event_name)
-               if check_if_entity_in_selctor(other_entity,trigger.event_name.split("<")[1].removesuffix(">")):
-                  #print("selctor valid",other_entity,trigger)
-                  trigger.run(self, *args)
-            else:
-               #print("no",trigger.event_name)
-               trigger.run(self, *args)
+        self.world = world
 
-   def _colide(self, entities: list["Entity"],collide_with_non_block_entity=False):
-    touched = []
+        self.drawables = drawable
+        self.bounces = bounces
 
-    for other in entities:
-        if other is self:
-            continue
+        self.poid = poid
+        self.bounceabilite = bounceabilite
 
-        for b1 in self.bounces:
-            for b2 in other.bounces:
-                if b1.collide([b2]):
-                  if not collide_with_non_block_entity:
-                     if  other.block:
-                        touched.append(other)
-                        break
-                  else:
-                     touched.append(other)
-                     break
+        self.do_gravity = do_gravity
+        self.do_collision = do_collision
 
-            else:
+        self.block = block
+        self.fix = fix
+
+        self.tags = tags if tags else []
+        self.kind = kind
+        self.id = id
+
+        self.triggers = []
+
+        self.is_alive = True
+
+
+    # ------------------
+    # Rendu
+    # ------------------
+    @accel(parallelize=False)
+    def _draw(self, surface, debug=False):
+
+        if debug:
+            for b in self.bounces:
+                debug_draw = b._debug_draw()
+                if debug_draw:
+                    debug_draw._draw(surface, self)
+
+        for drawable in self.drawables:
+            drawable._draw(surface, self)
+
+
+
+    # ------------------
+    # Collision
+    # ------------------
+    @accel()
+    def _colide(self, entities, include_non_block=False):
+
+        touched = []
+
+        for other in entities:
+
+            if other is self:
                 continue
-            break
-    
-    
-    return (len(touched) > 0, touched)
-   def update(self,dt):
-      self._update(dt)
-   def bounce(self, e2):
-    m1 = self.poid
-    m2 = e2.poid
 
-    # normale de collision
-    n = e2.coordinate - self.coordinate
+            for b1 in self.bounces:
+                for b2 in other.bounces:
 
-    if n.length_squared() == 0:
-        return
+                    if b1.collide([b2]):
 
-    n = n.normalize()
+                        if include_non_block or other.block:
+                            touched.append(other)
 
-    # vitesse relative
-    rv = self.vector - e2.vector
+                        break
 
-    # vitesse selon la normale
-    vel_normal = rv.dot(n)
+        return len(touched) > 0, touched
 
-    # ils s'éloignent déjà
-    if vel_normal > 0:
-        return
 
-    restitution = min(self.bounceabilite, e2.bounceabilite)
 
-    j = -(1 + restitution) * vel_normal
-    j /= (1 / m1) + (1 / m2)
+    # ------------------
+    # Rebonds
+    # ------------------
 
-    impulse = j * n
+    def bounce(self, other):
 
-    self.vector += impulse / m1
-    e2.vector -= impulse / m2
-   def _update(self, dt):
-    self._launch_triggers("update")
+        n = other.coordinate - self.coordinate
 
-    # Gravité
-    if self.do_gravity:
-        self.vector += self.world.GRAVITY * self.poid * dt
+        if n.length_squared() == 0:
+            return
 
-    # Friction
-    self.vector *= max(0, 1 - self.world.FRICTION * dt)
-    
-    # --------------------
-    # Déplacement X
-    # --------------------
-    if not self.fix:
-        self.coordinate.x += self.vector.x * dt
+        n = n.normalize()
 
-    for bounce in self.bounces:
-        bounce.update(self.coordinate)
+        relative_velocity = self.vector - other.vector
 
-    collides = self._colide(self.world.entities)
+        speed = relative_velocity.dot(n)
 
-    if collides[0] and self.do_collision:
-        if not self.fix:
-         self.coordinate.x -= self.vector.x * dt
+        if speed > 0:
+            return
 
-        if self.bounceabilite:
-            self.vector.x = -self.vector.x * self.bounceabilite
-        else:
-            self.vector.x = 0
 
-        for bounce in self.bounces:
-            
-            bounce.update(self.coordinate)
+        restitution = min(
+            self.bounceabilite,
+            other.bounceabilite
+        )
 
-        for entity in collides[1]:
-            self.bounce(entity)
-            self._launch_triggers(
-                "collide",
-                entity,
-                other_entity=entity
-            )
 
-    # --------------------
-    # Déplacement Y
-    # --------------------
-    if not self.fix:
-        self.coordinate.y += self.vector.y * dt
+        impulse = -(1 + restitution) * speed
 
-    for bounce in self.bounces:
-        bounce.update(self.coordinate)
+        total_mass = (
+            1 / self.poid +
+            1 / other.poid
+        )
 
-    collides = self._colide(self.world.entities)
+        impulse /= total_mass
 
-    if collides[0] and self.do_collision:
-        if not self.fix:
-         self.coordinate.y -= self.vector.y * dt
 
-        if self.bounceabilite:
-            self.vector.y = -self.vector.y * self.bounceabilite
-        else:
-            self.vector.y = 0
+        force = impulse * n
 
-        for bounce in self.bounces:
-            bounce.update(self.coordinate)
 
-        for entity in collides[1]:
-            self.bounce(entity)
-            self._launch_triggers(
-                "collide",
-                entity,
-                other_entity=entity
-            )
+        self.vector += force / self.poid
+        other.vector -= force / other.poid
 
-    if not self.do_collision:
-        for bounce in self.bounces:
-            
-            bounce.update(self.coordinate)
-    self._launch_triggers("update")
 
+
+    # ------------------
+    # Triggers
+    # ------------------
+
+    def add_trigger(self, trigger):
+        self.triggers.append(trigger)
+
+
+    def _launch_triggers(self, event, *args, other_entity=None):
+
+        for trigger in self.triggers:
+
+            name = trigger.event_name
+
+            if name.split("<")[0] != event:
+                continue
+
+
+            if "<" in name and other_entity:
+
+                selector = (
+                    name
+                    .split("<")[1]
+                    .replace(">", "")
+                )
+
+                if event.check_if_entity_in_selector(
+                    other_entity,
+                    selector
+                ):
+                    trigger.run(self,*args)
+
+            else:
+                trigger.run(self,*args)
+
+
+
+    # ------------------
     # Physique
-    self.vector -= (self.vector * self.world.FRICTION)* dt
+    # ------------------
 
-    
+    def update(self, dt):
+        self._update(dt)
 
-    
-        
 
-    # -------------------
-    # Déplacement sur X
-    # -------------------
-    if not self.fix:
-      self.coordinate.x += self.vector.x* dt
-
-    for bounce in self.bounces:
-        bounce.update(self.coordinate)
-
-    collides = self._colide(self.world.entities)
-
-    if collides[0] and self.do_collision:
-        #print(collides)
-        # On revient en arrière uniquement sur X
-        self.coordinate.x -= self.vector.x* dt
-        if self.bounceabilite != 0:
-         self.vector.x = (-self.vector.x * self.bounceabilite)* dt
-        else:
-           self.vector.x *= 0
-
+    @accel()
+    def _update(self, dt):
         for bounce in self.bounces:
             bounce.update(self.coordinate)
-
-        for entity in collides[1]:
-            self._launch_triggers("collide", entity, other_entity=entity)
-
-    # -------------------
-    # Déplacement sur Y
-    # -------------------
-    if not self.fix:
-      self.coordinate.y += (self.vector.y)* dt
-
-    for bounce in self.bounces:
-        bounce.update(self.coordinate)
-
-    collides = self._colide(self.world.entities)
-    
-    if collides[0] and self.do_collision:
-        #print(collides)
-        # On revient en arrière uniquement sur Y
-        self.coordinate.y -= self.vector.y* dt
-        if self.bounceabilite != 0:
-         self.vector.y = (-self.vector.y * self.bounceabilite)* dt
-        else:
-           self.vector.y *= 0
-
-        for bounce in self.bounces:
-            bounce.update(self.coordinate)
-
-        for entity in collides[1]:
-            self._launch_triggers("collide", entity, other_entity=entity)  
-    if not self.do_collision:
-       #print(collides)
-       for bounce in self.bounces:
-            bounce.update(self.coordinate)
-    if self.do_gravity:
-        self.vector += self.world.GRAVITY * self.poid 
-   def add_trigger(self,trigger:Trigger):
-      self.triggers.append(trigger)
-
-   def kill(self):
-      self.is_alive = False
-
-   def __str__(self) -> str:
-      return f"<entity.Entity coordinate : {tuple(self.coordinate)}, vector : {tuple(self.vector)}"
+        self._launch_triggers("update")
 
 
+        # gravité
+
+        if self.do_gravity:
+            self.vector += (
+                self.world.GRAVITY
+                * self.poid
+                * dt
+            )
 
 
-def check_if_entity_in_selctor(entity:Entity,selctor:str):
-   parts = (_.strip() for _ in selctor.split(","))
-   is_true = False
-   for part in parts:
-      #print(part)
-      if part.startswith("@"):
-         if entity.id == part.removeprefix("@"):
-            is_true = True
-      elif part.startswith("#"):
-         if part.removeprefix("#") in entity.tags:
-            is_true = True
+        # friction
 
-      elif part.startswith("&"):
-         if entity.kind == part.removeprefix("&"):
-            is_true = True
+        self.vector *= max(
+            0,
+            1 - self.world.FRICTION * dt
+        )
 
-   return is_true
+
+        # déplacement horizontal
+
+        self.move_x(
+            self.vector.x * dt
+        )
+
+
+        # déplacement vertical
+
+        self.move_y(
+            self.vector.y * dt
+        )
+
+
+    @accel()
+    def move_x(self, amount):
+
+        if self.fix:
+            return
+
+
+        self.coordinate.x += amount
+
+        self.update_bounces()
+
+
+        hit = self._colide(
+            self.world.entities
+        )
+
+
+        if hit[0] and self.do_collision:
+
+            self.coordinate.x -= amount
+
+            self.update_bounces()
+
+
+            self.vector.x = (
+                -self.vector.x
+                * self.bounceabilite
+                if self.bounceabilite
+                else 0
+            )*0
+
+
+            for e in hit[1]:
+                self.bounce(e)
+
+                self._launch_triggers(
+                    "collide",
+                    e,
+                    other_entity=e
+                )
+    @accel()
+    def move_y(self, amount):
+
+        if self.fix:
+            return
+
+
+        self.coordinate.y += amount
+
+        self.update_bounces()
+
+
+        hit = self._colide(
+            self.world.entities
+        )
+
+
+        if hit[0] and self.do_collision:
+
+            self.coordinate.y -= amount
+
+            self.update_bounces()
+
+
+            self.vector.y = (
+                -self.vector.y
+                * self.bounceabilite
+                if self.bounceabilite
+                else 0
+            )
+
+
+            for e in hit[1]:
+
+                self.bounce(e)
+
+                self._launch_triggers(
+                    "collide",
+                    e,
+                    other_entity=e
+                )
+
+
+    @accel()
+    def update_bounces(self):
+
+        for b in self.bounces:
+            b.update(self.coordinate)
+
+
+
+    def kill(self):
+        self.is_alive = False
+
+
+
+    def __str__(self):
+        return (
+            f"<Entity pos={tuple(self.coordinate)} "
+            f"vel={tuple(self.vector)}>"
+        )
 
 
 class Player(Entity):
+
     def __init__(
         self,
         coordinate,
@@ -304,16 +337,16 @@ class Player(Entity):
         drawable,
         bounces,
         poid=1,
-        bounceabilite:float=0,
+        bounceabilite=0,
         do_gravity=True,
         fix=False,
         tags=None,
-        kind=None,
         id="",
         keys_assign=None,
         speed=30,
         jump_speed=40
     ):
+
         if tags is None:
             tags = []
 
@@ -326,53 +359,69 @@ class Player(Entity):
                 "jump": pg.K_SPACE,
             }
 
+
         super().__init__(
             coordinate,
             world,
             drawable,
             bounces,
-            poid,
-            bounceabilite,
-            do_gravity,
-            
-            do_collision=True,
+            poid=poid,
+            bounceabilite=bounceabilite,
+            do_gravity=do_gravity,
             block=True,
             fix=fix,
+            do_collision=True,
             tags=tags,
             kind="player",
-            id=id,
+            id=id
         )
 
+
         self.key_assign = keys_assign
+
         self.speed = speed
         self.jump_speed = jump_speed
 
+
+
     def update(self, dt):
-      keys = self.world.keys
 
-      direction = 0
+        keys = self.world.keys
 
-      if keys[self.key_assign["left"]]:
-         direction -= 1
 
-      if keys[self.key_assign["right"]]:
-         direction += 1
+        direction = 0
 
-      # Accélération
-      self.vector.x += direction * self.speed * dt
 
-      # Limite de vitesse
-      MAX_SPEED = 350
+        if keys[self.key_assign["left"]]:
+            direction -= 1
 
-      self.vector.x = max(
-         -MAX_SPEED,
-         min(MAX_SPEED, self.vector.x)
-      )
+        if keys[self.key_assign["right"]]:
+            direction += 1
 
-      # Saut
-      if keys[self.key_assign["jump"]]:
-         self.vector.y = -self.jump_speed
 
-      super()._update(dt)
+        # accélération horizontale
+        self.vector.x += (
+            direction
+            * self.speed
+            * dt
+        )
 
-         
+
+        # limite vitesse
+        MAX_SPEED = 350
+
+        self.vector.x = max(
+            -MAX_SPEED,
+            min(MAX_SPEED, self.vector.x)
+        )
+
+
+        # saut
+        if keys[self.key_assign["jump"]]:
+
+            # évite le vol infini
+            # (à améliorer avec un booléen grounded)
+            self.vector.y = -self.jump_speed
+
+
+        super()._update(dt)

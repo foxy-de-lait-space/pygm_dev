@@ -40,12 +40,14 @@ class Rect(Bounce):
     def _update(self):
 
         self.rect.topleft = int(self.real_coordinate.x),int(self.real_coordinate.y)
+        self.rect.size = int(self.size.x),int(self.size.y)
 
     def _collide_one(self, other: Bounce) -> bool:
         if isinstance(other, Rect):
             return self.rect.colliderect(other.rect)
 
         # fallback point collision
+        print("unknow bounce")
         return self.rect.collidepoint(other.real_coordinate)
     def _debug_draw(self):
         return drawnable.Rectangle((0,0),(0,139,139),self.rect.width,self.rect.height) 

@@ -3,7 +3,7 @@ from typing import Literal
 import entity as _entity
 import drawnable
 import bounce
-
+import math
 class Camera(_entity.Entity):
    def __init__(self, coordinate, world,size:tuple[int,int]):
       super().__init__(coordinate, world,[drawnable.Circle((100,100),"gold",4)],[bounce.Rect((0,0),size)],do_gravity=False,do_collision=False,block=False)
@@ -62,16 +62,12 @@ class Camera(_entity.Entity):
    
          
 
-   def get_entity_in_view(self,entities:list[_entity.Entity],margin=10) -> list[_entity.Entity]:
-      out = []
-      view_center = (self.bounces[0].coordinate)+(self.bounces[0].size/2) # type: ignore
-      for  entity in entities:
-         
-         if entity.coordinate.distance_to(view_center) <= (self.size.x*self.size.y)+margin:
-            out.append(entity)
-         
-      #print(self.bounces[0])
+   def get_entity_in_view(self,entities:list,margin=10) -> list: 
       
-      return out
-
-
+      self.bounces[0].coordinate.xy = pg.Vector2(pg.Vector2(-margin,-margin))
+      self.bounces[0].size.xy = pg.Vector2(self.size+(pg.Vector2(margin,margin)*2))/self.zoom # type: ignore
+      self.bounces[0].update(self.coordinate)
+      #print(self.bounces[0])
+      return self._colide(self.world.entities,True)[1]
+   
+   

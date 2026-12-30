@@ -16,19 +16,21 @@ class World:
       self.game_speed = 1.0
       
       self.dt = 0 
-      self.fps_history = []
+      self.fps_history = [2.0]
       self.nb_entities_rendered_history = []
       self.nb_entities_updated_history = []
       self.max_update_distance = max_update_distance
       self.nb_entities_updated = 0
 
    def get_dt(self):
-      return self.fps.tick() / 1000 * self.game_speed
+      return self.fps.tick(0) / 1000 * self.game_speed
    def add_entiy(self,entity):
       self.entities.append(entity)
+      return entity
    
    def draw(self,surface:pg.Surface,debug=False):
       if debug:
+         
          for x,fps in enumerate(self.fps_history):
             pg.draw.circle(surface,"red",pg.Vector2(x,(-fps)+(surface.get_height()*0.5)),1)
 
@@ -37,6 +39,9 @@ class World:
 
          for x,nb_rendered in enumerate(self.nb_entities_rendered_history):
             pg.draw.circle(surface,"green",pg.Vector2(x,(-nb_rendered)+(surface.get_height()*0.5)),1)
+
+         
+         
       view = self.camera.get_entity_in_view(self.entities,40)
       for entity in view:
          #print(entity)
@@ -67,5 +72,5 @@ class World:
       self.nb_entities_updated_history.append(self.nb_entities_updated)
       self.nb_entities_updated_history = self.nb_entities_updated_history[-1000:]
 
-   def __str__(self) -> str:
-      return f"<World fps:{self.fps.get_fps()} {self.nb_entities_updated} entities updated {self.nb_entities_rendered} entities rendered"
+   def __repr__(self) -> str:
+      return f"<World fps:{self.fps.get_fps()} moy fps:{sum(self.fps_history)/len(self.fps_history)} {self.nb_entities_updated} entities updated {self.nb_entities_rendered} entities rendered>"
